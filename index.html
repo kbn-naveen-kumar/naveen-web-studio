@@ -113,11 +113,15 @@
   .hero-img{margin:0;border-radius:22px;overflow:hidden;border:1px solid var(--line);
     box-shadow:var(--shadow);transform:rotateX(2deg)}
   .hero-img img{display:block;width:100%;height:auto}
-  .show-card{padding:0;overflow:hidden}
-  .show-card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
-  .show-body{padding:20px 22px 22px}
-  .show-body h3{margin:0 0 6px;font-family:"Playfair Display",Georgia,serif;font-size:21px}
-  .show-body p{margin:0;color:var(--muted);font-size:14.5px}
+  .show-card{padding:0;overflow:hidden;display:flex;flex-direction:column;height:100%}
+  .show-card img{display:block;width:100%;height:150px;object-fit:cover;object-position:center}
+  .show-body{padding:14px 18px 16px;display:flex;flex-direction:column;flex:1}
+  .show-body h3{margin:0 0 4px;font-family:"Playfair Display",Georgia,serif;font-size:18px}
+  .show-body p{margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.45}
+  .show-body button.pick{margin-top:auto;align-self:flex-start}
+  @media(min-width:720px){
+    .show-card img{height:170px}
+  }
   /* ---------- sections ---------- */
   section{padding:44px 0 8px}
   .sec-head{margin-bottom:22px}
@@ -478,7 +482,7 @@
   <section id="order">
     <div class="builder">
       <h2>Order your website</h2>
-      <p>Fill these quick details, then tap Send Mail — your default mail app opens with my email id already filled in To and your requirements ready. Just press send there, and I will reply with your quote.</p>
+      <p>Fill these quick details, then tap Send Mail — Gmail opens with my email id already filled in To and your requirements ready. Just press send there, and I will reply with your quote.</p>
 
       <div class="form-2">
         <div class="field">
@@ -521,7 +525,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
         Send Mail
       </a>
-      <p class="hero-note" style="text-align:center">Tapping Send Mail opens your default mail app — From will be your email id, and To: naveen200224@gmail.com, subject and your requirements are already filled in. Just press Send there.</p>
+      <p class="hero-note" style="text-align:center">On a laptop, Send Mail opens Gmail in a new tab. On a phone, it opens your Gmail app. Either way From is your email id, and To: naveen200224@gmail.com, subject and your requirements are already filled in — just press Send there.</p>
     </div>
   </section>
 
@@ -604,16 +608,64 @@
   function mailSubject(){
     return 'Website order — ' + selected('service-chips');
   }
-  // Plain mailto: link — a direct tap opens the visitor's default mail
-  // app (Gmail when it is the default) with To, subject and body filled.
-  function mailtoUrl(){
-    return 'mailto:' + TO +
-      '?subject=' + encodeURIComponent(mailSubject()) +
-      '&body=' + encodeURIComponent(buildMessage());
+  // Device-aware email links:
+  // - Laptop / desktop: open Gmail web compose in a new tab (a plain
+  //   mailto: does nothing on laptops with no default mail app set).
+  // - Phone / tablet: mailto: opens the default mail app (Gmail app
+  //   when it is the default).
+  // Either way To, subject and body are already filled in.
+  function isMobileDevice(){
+    if (navigator.userAgentData && typeof navigator.userAgentData.mobile === 'boolean'){
+      return navigator.userAgentData.mobile;
+    }
+    var ua = navigator.userAgent || '';
+    if (/Android|iPhone|iPad|iPod|webOS|BlackBerry|IEMobile|Opera Mini|Mobile/i.test(ua)){
+      return true;
+    }
+    // iPadOS reports itself as a Mac, but it has a touchscreen.
+    if (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1){
+      return true;
+    }
+    return false;
+  }
+  var IS_MOBILE = isMobileDevice();
+  function emailUrl(subject, body){
+    if (IS_MOBILE){
+      return 'mailto:' + TO +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(body);
+    }
+    return 'https://mail.google.com/mail/?view=cm&fs=1' +
+      '&to=' + encodeURIComponent(TO) +
+      '&su=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(body);
+  }
+  function applyEmailLink(link, subject, body){
+    link.href = emailUrl(subject, body);
+    if (IS_MOBILE){
+      link.removeAttribute('target');
+      link.removeAttribute('rel');
+    } else {
+      link.target = '_blank';
+      link.rel = 'noopener';
+    }
+  }
+  // Rewrite every static email button (hero, contact, sticky bar) from
+  // its mailto: href, keeping its own subject and body.
+  function wireStaticEmailLinks(){
+    document.querySelectorAll('a[href^="mailto:"]').forEach(function(link){
+      if (link === mailSend) return;
+      try {
+        var u = new URL(link.href);
+        applyEmailLink(link,
+          u.searchParams.get('subject') || 'Website order',
+          u.searchParams.get('body') || '');
+      } catch (e) { /* leave the original mailto: href as-is */ }
+    });
   }
   function refresh(){
     preview.textContent = buildMessage();
-    mailSend.href = mailtoUrl();
+    applyEmailLink(mailSend, mailSubject(), buildMessage());
   }
   function wireChips(groupId){
     var chips = document.querySelectorAll('#' + groupId + ' .chip');
@@ -641,6 +693,7 @@
       document.getElementById('order').scrollIntoView({behavior:'smooth'});
     });
   });
+  wireStaticEmailLinks();
   refresh();
 })();
 </script>
