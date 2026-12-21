@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Naveen Web Studio — Websites for PGs, Shops & Small Businesses</title>
+<meta name="description" content="Naveen Kumar, Bengaluru — affordable websites for PGs, shops, clinics, coaching centres, portfolios and small businesses. Starting at ₹4,999. Order on WhatsApp." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#141713; --bg2:#1a1e19; --card:#20251f; --card2:#262c24;
+    --line:rgba(198,241,53,.14); --line2:rgba(255,255,255,.08);
+    --ink:#f2f5ec; --muted:#a9b3a2; --lime:#c6f135; --lime2:#9fd41f;
+    --lime-ink:#1c2605; --radius:20px;
+    --shadow:0 18px 40px rgba(0,0,0,.45), 0 2px 0 rgba(255,255,255,.04) inset;
+    --shadow-sm:0 10px 24px rgba(0,0,0,.38), 0 1px 0 rgba(255,255,255,.05) inset;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    background:
+      radial-gradient(560px 320px at 85% -60px, rgba(198,241,53,.20), transparent 65%),
+      radial-gradient(420px 300px at -80px 30%, rgba(198,241,53,.08), transparent 65%),
+      linear-gradient(180deg,#1b201a, var(--bg));
+    padding:34px 0 44px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;margin-bottom:30px}
+  .mark{
+    width:46px;height:46px;border-radius:14px;flex:none;display:grid;place-items:center;
+    background:linear-gradient(145deg,var(--lime),var(--lime2));color:var(--lime-ink);
+    font-weight:800;font-size:20px;letter-spacing:-.5px;
+    box-shadow:0 10px 22px rgba(198,241,53,.28), 0 2px 0 rgba(255,255,255,.5) inset;
+    transform:rotate(-3deg);
+  }
+  .brand b{font-size:17px;display:block;line-height:1.2}
+  .brand span{font-size:13px;color:var(--muted)}
+  .brand .avail{
+    margin-left:auto;display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;
+    color:var(--lime);background:rgba(198,241,53,.10);border:1px solid var(--line);
+    padding:7px 12px;border-radius:999px;white-space:nowrap;
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(198,241,53,.18)}
+  h1{font-size:clamp(32px,7.5vw,56px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;font-weight:800}
+  h1 .hl{color:var(--lime)}
+  .lede{color:var(--muted);font-size:clamp(15.5px,2.6vw,18px);max-width:600px;margin:0 0 22px}
+  .lede b{color:var(--ink)}
+  .forwho{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+  .forwho li{
+    font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:999px;
+    background:var(--card);border:1px solid var(--line2);box-shadow:var(--shadow-sm);
+  }
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:52px;padding:13px 24px;border-radius:16px;font-weight:800;font-size:15.5px;
+    text-decoration:none;border:0;cursor:pointer;font-family:inherit;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-lime{
+    background:linear-gradient(160deg,var(--lime),var(--lime2));color:var(--lime-ink);
+    box-shadow:0 14px 28px rgba(198,241,53,.25), 0 2px 0 rgba(255,255,255,.55) inset, 0 -3px 0 rgba(0,0,0,.12) inset;
+  }
+  .btn-ghost{background:var(--card);color:var(--ink);border:1px solid var(--line2);box-shadow:var(--shadow-sm)}
+  .btn svg{width:20px;height:20px;flex:none}
+  .hero-note{margin-top:16px;font-size:13.5px;color:var(--muted)}
+  .hero-note b{color:var(--lime)}
+  /* browser mock */
+  .mock-wrap{margin-top:38px;perspective:900px}
+  .mock{
+    background:linear-gradient(165deg,var(--card2),var(--card));
+    border:1px solid var(--line2);border-radius:22px;box-shadow:var(--shadow);
+    overflow:hidden;transform:rotateX(2deg);
+  }
+  .mock-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line2)}
+  .mock-bar i{width:11px;height:11px;border-radius:50%;background:#3a4238;display:block}
+  .mock-bar i:first-child{background:var(--lime)}
+  .mock-url{
+    margin-left:8px;font-size:12.5px;color:var(--muted);background:rgba(0,0,0,.28);
+    padding:5px 14px;border-radius:999px;flex:1;max-width:320px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .mock-body{padding:22px;display:grid;gap:16px}
+  .mock h3{margin:0;font-size:21px;letter-spacing:-.01em}
+  .mock p{margin:0;color:var(--muted);font-size:14px;max-width:440px}
+  .mock-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .mock-card{
+    background:rgba(0,0,0,.24);border:1px solid var(--line2);border-radius:16px;padding:14px;
+    box-shadow:0 8px 18px rgba(0,0,0,.3), 0 1px 0 rgba(255,255,255,.05) inset;
+  }
+  .mock-card b{font-size:19px;color:var(--lime);display:block;line-height:1.15}
+  .mock-card span{font-size:12px;color:var(--muted)}
+  .mock-btn{
+    justify-self:start;background:linear-gradient(160deg,var(--lime),var(--lime2));color:var(--lime-ink);
+    font-weight:800;font-size:13.5px;padding:10px 18px;border-radius:12px;
+    box-shadow:0 10px 20px rgba(198,241,53,.22);
+  }
+  /* ---------- sections ---------- */
+  section{padding:44px 0 8px}
+  .sec-head{margin-bottom:22px}
+  .sec-head h2{font-size:clamp(24px,5vw,34px);letter-spacing:-.02em;margin:0 0 6px;font-weight:800}
+  .sec-head p{color:var(--muted);margin:0;font-size:15px;max-width:560px}
+  .grid{display:grid;gap:14px}
+  .card{
+    background:linear-gradient(165deg,var(--card2),var(--card));
+    border:1px solid var(--line2);border-radius:var(--radius);padding:22px;
+    box-shadow:var(--shadow-sm);
+  }
+  .svc-ico{
+    width:48px;height:48px;border-radius:15px;display:grid;place-items:center;margin-bottom:14px;
+    background:rgba(198,241,53,.12);border:1px solid var(--line);color:var(--lime);
+    box-shadow:0 8px 16px rgba(0,0,0,.3), 0 1px 0 rgba(255,255,255,.06) inset;
+  }
+  .svc-ico svg{width:24px;height:24px}
+  .card h3{margin:0 0 6px;font-size:17.5px}
+  .card p{margin:0;color:var(--muted);font-size:14.5px}
+  .card .from{margin-top:14px;font-size:13.5px;font-weight:700;color:var(--lime)}
+  .card button.pick{
+    margin-top:14px;min-height:44px;padding:10px 18px;border-radius:12px;cursor:pointer;
+    background:rgba(198,241,53,.12);border:1px solid var(--line);color:var(--lime);
+    font-family:inherit;font-weight:800;font-size:14px;
+  }
+  /* samples */
+  .sample{display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden}
+  .sample-top{padding:20px 22px 0}
+  .tag{
+    display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--lime-ink);background:var(--lime);padding:4px 10px;border-radius:999px;margin-bottom:12px;
+  }
+  .sample .mini{
+    margin:18px 22px 0;background:rgba(0,0,0,.26);border:1px solid var(--line2);
+    border-radius:16px 16px 0 0;border-bottom:0;padding:16px;
+    display:grid;gap:10px;
+  }
+  .mini-row{display:flex;gap:10px}
+  .mini-box{flex:1;background:var(--card2);border:1px solid var(--line2);border-radius:12px;padding:11px 13px}
+  .mini-box b{color:var(--lime);font-size:16px;display:block;line-height:1.2}
+  .mini-box span{font-size:11.5px;color:var(--muted)}
+  .mini-line{height:9px;border-radius:99px;background:#333b31}
+  .mini-line.short{width:55%}
+  .mini-line.lime{background:rgba(198,241,53,.55);width:38%}
+  .sample-foot{padding:18px 22px 22px}
+  .sample-foot a.btn{width:100%}
+  /* pricing */
+  .price-card{position:relative}
+  .price-card.featured{border-color:rgba(198,241,53,.45);background:linear-gradient(165deg,#2b3324,#22281f)}
+  .pop{
+    position:absolute;top:-13px;right:20px;background:var(--lime);color:var(--lime-ink);
+    font-size:12px;font-weight:800;padding:5px 13px;border-radius:999px;
+    box-shadow:0 8px 18px rgba(198,241,53,.3);
+  }
+  .price{font-size:36px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:6px 0 2px}
+  .price small{font-size:14px;color:var(--muted);font-weight:600}
+  .price-sub{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+  ul.tick{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:10px}
+  ul.tick li{display:flex;gap:10px;font-size:14.5px;color:#d8dfcf}
+  ul.tick li::before{
+    content:"✓";flex:none;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(198,241,53,.15);color:var(--lime);font-size:12px;font-weight:800;margin-top:1px;
+  }
+  .price-card .btn{width:100%}
+  /* steps */
+  .steps{display:grid;gap:14px}
+  .step{display:flex;gap:16px;align-items:flex-start}
+  .step-num{
+    flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;
+    background:linear-gradient(145deg,var(--lime),var(--lime2));color:var(--lime-ink);
+    font-weight:800;font-size:17px;transform:rotate(-3deg);
+    box-shadow:0 10px 20px rgba(198,241,53,.22), 0 2px 0 rgba(255,255,255,.5) inset;
+  }
+  .step h3{margin:2px 0 3px;font-size:16.5px}
+  .step p{margin:0;color:var(--muted);font-size:14.5px}
+  /* order builder */
+  .builder{
+    background:linear-gradient(165deg,#262d23,#1e241d);
+    border:1px solid rgba(198,241,53,.3);border-radius:24px;padding:24px 20px;
+    box-shadow:var(--shadow);
+  }
+  .builder h2{margin:0 0 6px;font-size:clamp(22px,5vw,30px);letter-spacing:-.02em}
+  .builder>p{color:var(--muted);margin:0 0 20px;font-size:14.5px}
+  label.f{display:block;font-size:13.5px;font-weight:700;margin:0 0 8px}
+  .field{margin-bottom:18px}
+  input[type=text],textarea,select{
+    width:100%;min-height:50px;padding:13px 15px;border-radius:14px;font-family:inherit;font-size:15.5px;
+    background:rgba(0,0,0,.3);border:1px solid var(--line2);color:var(--ink);outline:none;
+  }
+  textarea{min-height:84px;resize:vertical}
+  input:focus,textarea:focus,select:focus{border-color:var(--lime);box-shadow:0 0 0 3px rgba(198,241,53,.18)}
+  ::placeholder{color:#77816f}
+  .chips{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{
+    min-height:44px;padding:10px 16px;border-radius:999px;cursor:pointer;font-family:inherit;
+    background:rgba(0,0,0,.28);border:1px solid var(--line2);color:var(--ink);
+    font-size:14px;font-weight:700;transition:all .15s ease;
+  }
+  .chip[aria-pressed="true"]{
+    background:linear-gradient(160deg,var(--lime),var(--lime2));color:var(--lime-ink);border-color:transparent;
+    box-shadow:0 10px 20px rgba(198,241,53,.25);
+  }
+  .preview{
+    background:rgba(0,0,0,.32);border:1px dashed rgba(198,241,53,.35);border-radius:16px;
+    padding:16px;font-size:14px;white-space:pre-wrap;word-break:break-word;color:#dfe7d2;margin-bottom:18px;
+  }
+  .preview-label{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--lime);margin:0 0 8px}
+  .builder .btn{width:100%}
+  .builder .alt{display:flex;gap:10px;margin-top:10px}
+  .builder .alt .btn{flex:1;min-height:48px;font-size:14px;padding:11px 10px}
+  .copied{color:var(--lime);font-size:13.5px;font-weight:700;text-align:center;margin:12px 0 0;min-height:20px}
+  /* faq */
+  details{
+    background:linear-gradient(165deg,var(--card2),var(--card));border:1px solid var(--line2);
+    border-radius:16px;padding:4px 20px;box-shadow:var(--shadow-sm);
+  }
+  summary{
+    cursor:pointer;font-weight:700;font-size:15.5px;padding:15px 0;list-style:none;
+    display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:44px;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--lime);font-size:22px;font-weight:800;flex:none}
+  details[open] summary::after{content:"–"}
+  details p{margin:0 0 17px;color:var(--muted);font-size:14.5px}
+  /* contact / footer */
+  .contact-card{text-align:center;padding:32px 22px}
+  .contact-card h2{margin:0 0 8px;font-size:clamp(22px,5vw,30px);letter-spacing:-.02em}
+  .contact-card p{color:var(--muted);margin:0 auto 20px;max-width:460px;font-size:15px}
+  .contact-lines{display:grid;gap:10px;max-width:440px;margin:0 auto}
+  .contact-lines a{
+    display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;
+    border-radius:14px;text-decoration:none;font-weight:800;font-size:15.5px;padding:12px;
+    word-break:break-all;
+  }
+  footer{padding:34px 0 10px;text-align:center;color:var(--muted);font-size:13px}
+  footer b{color:var(--ink)}
+  /* sticky bar */
+  .sticky{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;
+    padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    background:rgba(20,23,19,.88);backdrop-filter:blur(14px);border-top:1px solid var(--line2);
+  }
+  .sticky-inner{max-width:1080px;margin:0 auto;display:flex;gap:10px;align-items:center}
+  .sticky .price-hint{font-size:13px;color:var(--muted);line-height:1.3}
+  .sticky .price-hint b{color:var(--ink);font-size:15px;display:block}
+  .sticky .btn{flex:1;min-height:52px}
+  @media(min-width:720px){
+    .grid.svc{grid-template-columns:repeat(2,1fr)}
+    .grid.two{grid-template-columns:repeat(2,1fr)}
+    .grid.three{grid-template-columns:repeat(3,1fr)}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+    .mock-wrap{margin-top:0}
+    .builder{padding:34px}
+    .form-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .sticky .btn{flex:none;padding-left:34px;padding-right:34px}
+    .sticky-inner{justify-content:space-between}
+  }
+  @media(max-width:400px){
+    .mock-cards{grid-template-columns:1fr 1fr}
+    .mock-card:last-child{grid-column:span 2}
+    .brand .avail{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">N</div>
+      <div><b>Naveen Web Studio</b><span>Naveen Kumar · Bengaluru</span></div>
+      <div class="avail"><span class="dot"></span> Taking new projects</div>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <h1>I build websites that bring you <span class="hl">customers.</span></h1>
+        <p class="lede">Clean, fast, mobile-first websites for <b>PGs, shops, clinics, coaching centres, portfolios and small businesses</b> — with WhatsApp enquiry built in, so visitors become calls and messages.</p>
+        <ul class="forwho">
+          <li>PG &amp; Hostel</li><li>Shop</li><li>Clinic</li><li>Coaching</li><li>Portfolio</li><li>Small Business</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn btn-lime" href="#order">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 1 1 8.38 4.63m8.4-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.49-8.41"/></svg>
+            Order on WhatsApp
+          </a>
+          <a class="btn btn-ghost" href="#samples">See my work ↓</a>
+        </div>
+        <p class="hero-note">Websites starting at <b>₹4,999</b> · Simple process · You approve the design before final delivery</p>
+      </div>
+
+      <div class="mock-wrap" aria-hidden="true">
+        <div class="mock">
+          <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">yourbusiness.in</span></div>
+          <div class="mock-body">
+            <div>
+              <h3>Your business, open<br>24×7 on every phone.</h3>
+              <p>Rooms, products, services, prices and location — everything a customer needs, one tap away from your WhatsApp.</p>
+            </div>
+            <div class="mock-cards">
+              <div class="mock-card"><b>₹4,999</b><span>starting price</span></div>
+              <div class="mock-card"><b>100%</b><span>mobile friendly</span></div>
+              <div class="mock-card"><b>1 tap</b><span>WhatsApp enquiry</span></div>
+            </div>
+            <span class="mock-btn">Chat on WhatsApp →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="sec-head">
+      <h2>What I can build for you</h2>
+      <p>Pick the one that fits your business. Every website is mobile-first, fast to load, and made to get you enquiries.</p>
+    </div>
+    <div class="grid svc">
+      <article class="card">
+        <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5V21a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg></div>
+        <h3>PG / Hostel Website</h3>
+        <p>Room types with photos and prices, food &amp; facilities, location map, and a WhatsApp button so tenants enquire directly — no broker in between.</p>
+        <button class="pick" type="button" data-service="PG / Hostel website">I want this →</button>
+      </article>
+      <article class="card">
+        <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 12.5a1 1 0 0 1-1 .5h-11a1 1 0 0 1-1-.5z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg></div>
+        <h3>Business Website</h3>
+        <p>For shops, clinics, coaching centres and services — your offerings, prices, timings, photos, reviews and contact, all in one professional page.</p>
+        <button class="pick" type="button" data-service="Business website">I want this →</button>
+      </article>
+      <article class="card">
+        <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></div>
+        <h3>Portfolio Website</h3>
+        <p>A sharp personal website for job seekers, freelancers and creators — your work, skills and résumé link, ready to share anywhere.</p>
+        <button class="pick" type="button" data-service="Portfolio website">I want this →</button>
+      </article>
+      <article class="card">
+        <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8 8h8M8 12h5"/></svg></div>
+        <h3>Landing Page</h3>
+        <p>One focused page for an offer, course, admission or campaign — built to turn ad clicks and Instagram visitors into enquiries.</p>
+        <button class="pick" type="button" data-service="Landing page">I want this →</button>
+      </article>
+      <article class="card">
+        <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
+        <h3>Dashboard / Tracker</h3>
+        <p>Simple tools to run your business — rent tracking, tenant records, enquiry lists, sales or stock dashboards, like my PG Rent Manager below.</p>
+        <button class="pick" type="button" data-service="Dashboard / tracker">I want this →</button>
+      </article>
+      <article class="card">
+        <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div>
+        <h3>Something Else?</h3>
+        <p>Have a different idea — a menu page, booking page, or a tool for your own problem? Message me and I will tell you honestly if I can build it.</p>
+        <button class="pick" type="button" data-service="Something custom">I want this →</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- SAMPLES -->
+  <section id="samples">
+    <div class="sec-head">
+      <h2>See my work</h2>
+      <p>Real projects I have built and published. Open them on your phone — that is exactly how your customers will see your website.</p>
+    </div>
+    <div class="grid two">
+      <article class="card sample">
+        <div class="sample-top">
+          <span class="tag">Live project</span>
+          <h3>PG Rent Manager</h3>
+          <p>A complete tool for PG owners — rooms, tenants, monthly rent paid/pending tracking, WhatsApp reminders and receipts.</p>
+        </div>
+        <div class="mini" aria-hidden="true">
+          <div class="mini-row">
+            <div class="mini-box"><b>24</b><span>Rooms</span></div>
+            <div class="mini-box"><b>₹86,500</b><span>Collected</span></div>
+            <div class="mini-box"><b>5</b><span>Pending</span></div>
+          </div>
+          <div class="mini-line"></div>
+          <div class="mini-line short"></div>
+          <div class="mini-line lime"></div>
+        </div>
+        <div class="sample-foot">
+          <a class="btn btn-lime" href="https://tinyurl.com/pg-rent-manager-app" target="_blank" rel="noopener">Open PG Rent Manager ↗</a>
+        </div>
+      </article>
+
+      <article class="card sample">
+        <div class="sample-top">
+          <span class="tag">Live project</span>
+          <h3>My Portfolio</h3>
+          <p>My own portfolio website — projects, skills and experience in a clean charcoal-and-lime design. Yours can look this sharp too.</p>
+        </div>
+        <div class="mini" aria-hidden="true">
+          <div class="mini-row">
+            <div class="mini-box"><b>Projects</b><span>Live links</span></div>
+            <div class="mini-box"><b>Skills</b><span>SQL · Python</span></div>
+          </div>
+          <div class="mini-line"></div>
+          <div class="mini-line short"></div>
+          <div class="mini-line lime"></div>
+        </div>
+        <div class="sample-foot">
+          <a class="btn btn-ghost" href="https://tinyurl.com/naveen-kumar-portfolio" target="_blank" rel="noopener">Open My Portfolio ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="sec-head">
+      <h2>Simple, honest pricing</h2>
+      <p>Starting prices — your final quote depends on pages and features, and I confirm it on WhatsApp before starting. No hidden charges.</p>
+    </div>
+    <div class="grid three">
+      <article class="card price-card">
+        <h3>Basic</h3>
+        <div class="price">₹4,999 <small>starting</small></div>
+        <p class="price-sub">Perfect for a portfolio, landing page, or a small shop getting online.</p>
+        <ul class="tick">
+          <li>1–3 page website</li>
+          <li>Mobile-first design</li>
+          <li>WhatsApp enquiry button</li>
+          <li>Photos, prices &amp; location</li>
+          <li>1 round of changes</li>
+        </ul>
+        <button class="btn btn-ghost plan-pick" type="button" data-plan="Basic (₹4,999 starting)">Choose Basic</button>
+      </article>
+
+      <article class="card price-card featured">
+        <span class="pop">Most popular</span>
+        <h3>Business</h3>
+        <div class="price">₹9,999 <small>starting</small></div>
+        <p class="price-sub">For PGs, clinics, coaching centres and growing businesses.</p>
+        <ul class="tick">
+          <li>Up to 6 pages / sections</li>
+          <li>Gallery, pricing &amp; enquiry form</li>
+          <li>WhatsApp + call buttons</li>
+          <li>Google Maps &amp; timings</li>
+          <li>2 rounds of changes</li>
+        </ul>
+        <button class="btn btn-lime plan-pick" type="button" data-plan="Business (₹9,999 starting)">Choose Business</button>
+      </article>
+
+      <article class="card price-card">
+        <h3>Custom</h3>
+        <div class="price">Custom <small>quote</small></div>
+        <p class="price-sub">Dashboards, trackers and tools built around your exact problem.</p>
+        <ul class="tick">
+          <li>Rent / tenant / stock tracking</li>
+          <li>Records, search &amp; reports</li>
+          <li>WhatsApp reminders</li>
+          <li>Built to your workflow</li>
+          <li>Support after delivery</li>
+        </ul>
+        <button class="btn btn-ghost plan-pick" type="button" data-plan="Custom quote">Ask for a Quote</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="process">
+    <div class="sec-head">
+      <h2>How it works</h2>
+      <p>Four simple steps. Most of it happens on WhatsApp — no meetings, no complicated process.</p>
+    </div>
+    <div class="steps">
+      <div class="card step"><div class="step-num">1</div><div>
+        <h3>Tell me about your business</h3>
+        <p>Fill the order form below or just message me on WhatsApp — what you sell, and what your website should do.</p>
+      </div></div>
+      <div class="card step"><div class="step-num">2</div><div>
+        <h3>Get your quote</h3>
+        <p>I confirm the exact price and what is included before starting. You decide — no pressure.</p>
+      </div></div>
+      <div class="card step"><div class="step-num">3</div><div>
+        <h3>See and approve the design</h3>
+        <p>I share your website link. You check it on your phone and tell me what to change — colours, photos, text.</p>
+      </div></div>
+      <div class="card step"><div class="step-num">4</div><div>
+        <h3>Go live &amp; get enquiries</h3>
+        <p>Your link is ready to share on WhatsApp, Instagram, Google and visiting cards. Customers reach you directly.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ORDER BUILDER -->
+  <section id="order">
+    <div class="builder">
+      <h2>Order your website</h2>
+      <p>Answer 4 quick things — I will prepare your WhatsApp message. Just press send, and I will reply with your quote.</p>
+
+      <div class="form-2">
+        <div class="field">
+          <label class="f" for="f-name">Your name</label>
+          <input type="text" id="f-name" placeholder="e.g. Ramesh Kumar" autocomplete="name">
+        </div>
+        <div class="field">
+          <label class="f" for="f-biz">Business / PG / shop name</label>
+          <input type="text" id="f-biz" placeholder="e.g. Sri Sai PG, Koramangala" autocomplete="organization">
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="f">What do you need?</label>
+        <div class="chips" id="service-chips" role="group" aria-label="Website type">
+          <button class="chip" type="button" aria-pressed="false">PG / Hostel website</button>
+          <button class="chip" type="button" aria-pressed="true">Business website</button>
+          <button class="chip" type="button" aria-pressed="false">Portfolio website</button>
+          <button class="chip" type="button" aria-pressed="false">Landing page</button>
+          <button class="chip" type="button" aria-pressed="false">Dashboard / tracker</button>
+          <button class="chip" type="button" aria-pressed="false">Something custom</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="f">Which package?</label>
+        <div class="chips" id="plan-chips" role="group" aria-label="Package">
+          <button class="chip" type="button" aria-pressed="false">Basic (₹4,999 starting)</button>
+          <button class="chip" type="button" aria-pressed="true">Business (₹9,999 starting)</button>
+          <button class="chip" type="button" aria-pressed="false">Custom quote</button>
+          <button class="chip" type="button" aria-pressed="false">Not sure — suggest me</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="f" for="f-needs">Anything specific? <span style="color:var(--muted);font-weight:500">(optional)</span></label>
+        <textarea id="f-needs" placeholder="e.g. 20 rooms, need photos, prices and WhatsApp booking. Location: HSR Layout, Bengaluru."></textarea>
+      </div>
+
+      <p class="preview-label">Your message preview</p>
+      <div class="preview" id="preview" aria-live="polite"></div>
+
+      <a class="btn btn-lime" id="wa-send" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 1 1 8.38 4.63m8.4-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.49-8.41"/></svg>
+        Send on WhatsApp
+      </a>
+      <div class="alt">
+        <a class="btn btn-ghost" id="mail-send" href="#">Send by Email</a>
+        <button class="btn btn-ghost" id="copy-btn" type="button">Copy Message</button>
+      </div>
+      <p class="copied" id="copied" role="status"></p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="sec-head"><h2>Common questions</h2></div>
+    <div class="grid">
+      <details>
+        <summary>What do I need to give you to start?</summary>
+        <p>Just your business name, what you offer, prices (if you want them shown), a few photos, your location and phone/WhatsApp number. Send it all on WhatsApp — I will arrange everything into the website.</p>
+      </details>
+      <details>
+        <summary>Can customers contact me directly from the website?</summary>
+        <p>Yes. Every website includes a WhatsApp button and call button, so a visitor taps once and lands in your WhatsApp chat with a ready message. No middleman, no commission.</p>
+      </details>
+      <details>
+        <summary>Is the price fixed at ₹4,999 / ₹9,999?</summary>
+        <p>Those are starting prices. Your exact quote depends on pages and features — I confirm the full price on WhatsApp before starting any work, so there are no surprises later.</p>
+      </details>
+      <details>
+        <summary>Can I change colours, photos or text later?</summary>
+        <p>Yes — changes are included in your package (1 round in Basic, 2 in Business), and small updates after delivery can be done anytime. Just message me what to change.</p>
+      </details>
+      <details>
+        <summary>I am not in Bengaluru. Can you still build my website?</summary>
+        <p>Absolutely. I am based in Bengaluru and work with clients anywhere in India — everything happens on WhatsApp and your website link works everywhere.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="card contact-card">
+      <h2>Ready to get your website?</h2>
+      <p>Message me today — tell me about your business and I will reply with ideas and an exact quote.</p>
+      <div class="contact-lines">
+        <a class="btn btn-lime" href="https://wa.me/919019752083?text=Hi%20Naveen%2C%20I%20want%20a%20website%20for%20my%20business." target="_blank" rel="noopener">WhatsApp: +91 90197 52083</a>
+        <a class="btn btn-ghost" href="mailto:naveen200224@gmail.com?subject=Website%20enquiry">naveen200224@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <b>Naveen Web Studio</b> · Naveen Kumar · Bengaluru, India<br>
+    Websites for PGs, shops, clinics, coaching, portfolios &amp; small businesses.
+  </footer>
+</main>
+
+<div class="sticky">
+  <div class="sticky-inner">
+    <div class="price-hint"><b>₹4,999 onwards</b>Websites that get enquiries</div>
+    <a class="btn btn-lime" href="#order">Order on WhatsApp →</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  var WA = "919019752083";
+  var nameEl = document.getElementById('f-name');
+  var bizEl = document.getElementById('f-biz');
+  var needsEl = document.getElementById('f-needs');
+  var preview = document.getElementById('preview');
+  var waSend = document.getElementById('wa-send');
+  var mailSend = document.getElementById('mail-send');
+  var copied = document.getElementById('copied');
+
+  function selected(groupId){
+    var on = document.querySelector('#' + groupId + ' .chip[aria-pressed="true"]');
+    return on ? on.textContent.trim() : '';
+  }
+  function buildMessage(){
+    var lines = ['Hi Naveen, I want a website.'];
+    var name = nameEl.value.trim(), biz = bizEl.value.trim(), needs = needsEl.value.trim();
+    if (name) lines.push('My name: ' + name);
+    if (biz) lines.push('Business: ' + biz);
+    lines.push('I need: ' + selected('service-chips'));
+    lines.push('Package: ' + selected('plan-chips'));
+    if (needs) lines.push('Details: ' + needs);
+    lines.push('Please share the exact quote and next steps.');
+    return lines.join('\n');
+  }
+  function refresh(){
+    var msg = buildMessage();
+    preview.textContent = msg;
+    waSend.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+    mailSend.href = 'mailto:naveen200224@gmail.com?subject=' +
+      encodeURIComponent('Website order — ' + selected('service-chips')) +
+      '&body=' + encodeURIComponent(msg);
+  }
+  function wireChips(groupId){
+    var chips = document.querySelectorAll('#' + groupId + ' .chip');
+    chips.forEach(function(chip){
+      chip.addEventListener('click', function(){
+        chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+        chip.setAttribute('aria-pressed','true');
+        refresh();
+      });
+    });
+  }
+  function selectChip(groupId, text){
+    var chips = document.querySelectorAll('#' + groupId + ' .chip');
+    chips.forEach(function(c){
+      c.setAttribute('aria-pressed', c.textContent.trim() === text ? 'true' : 'false');
+    });
+    refresh();
+  }
+  wireChips('service-chips');
+  wireChips('plan-chips');
+  [nameEl, bizEl, needsEl].forEach(function(el){ el.addEventListener('input', refresh); });
+
+  document.querySelectorAll('button.pick').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      selectChip('service-chips', btn.getAttribute('data-service'));
+      document.getElementById('order').scrollIntoView({behavior:'smooth'});
+    });
+  });
+  document.querySelectorAll('button.plan-pick').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      selectChip('plan-chips', btn.getAttribute('data-plan'));
+      document.getElementById('order').scrollIntoView({behavior:'smooth'});
+    });
+  });
+  document.getElementById('copy-btn').addEventListener('click', function(){
+    var msg = buildMessage();
+    function done(){ copied.textContent = '✓ Message copied — paste it anywhere to send.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(msg).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = msg; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch(e){ copied.textContent = 'Copy the message from the preview above.'; }
+      document.body.removeChild(ta);
+    }
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
